@@ -1,5 +1,7 @@
 # 基于 ROS 2 和 Navigation 2 自动巡检机器人
 
+定位方法修改，不使用acml，使用[text](https://gitee.com/s-robot/jie_ware)
+
 ## 1.项目介绍
 
 本项目基于 ROS 2 和  Navigation 2 设计了一个自动巡检机器人仿真功能。
