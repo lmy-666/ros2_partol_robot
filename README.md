@@ -67,10 +67,30 @@ ros2 launch fishbot_description gazebo_sim.launch.py
 
 运行导航
 
+> 现在 `fishbot_navigation2` 默认启用了 ROS 2 版本的 `jie_ware` 激光定位节点（会在 `fishbot_navigation2/launch/navigation2.launch.py` 中随 Nav2 一起启动），因此无需再手动启动 AMCL。
+
 ```
 source install/setup.bash
 ros2 launch fishbot_navigation2 navigation2.launch.py
 ```
+
+### 2.3 jie_ware 参数
+
+`src/jie_ware` 已经被移植为 ROS 2 `ament_cmake` 功能包，默认参数如下（可在 `fishbot_navigation2/config/nav2_params.yaml` 的 `lidar_loc` 区域统一配置，保持与实际 TF 名称一致）：
+
+- `map_topic`：地图话题，默认 `map`
+- `laser_topic`：激光雷达话题，默认 `scan`
+- `base_frame` / `odom_frame` / `laser_frame`：TF 坐标系名称，可在 launch 中通过 `ros2 param` 或 YAML 重映射
+- `clear_costmap_service`：触发 Nav2 代价地图清理的服务，默认 `/clear_entirely_global_costmap`
+
+如果需要单独运行节点，可执行：
+
+```
+source install/setup.bash
+ros2 run jie_ware lidar_loc --ros-args -p laser_topic:=scan_filtered
+```
+
+同包还提供 `lidar_filter_node` 与 `costmap_cleaner` 可选工具节点。
 
 运行自动巡检
 
